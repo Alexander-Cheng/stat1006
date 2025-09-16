@@ -1,0 +1,64 @@
+---
+title: "mlr"
+author: "me"
+date: "2025-09-16"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+``` {r}
+datapoints <- read.csv("./salary.csv")
+
+head(datapoints)
+df <- datapoints
+df$PhD <- ifelse(df$Deg == 0, 1, 0)
+df$Prof <- ifelse(df$Deg == 1, 1, 0)
+df$Art <- ifelse(df$Field == 0, 1, 0)
+df$ProfField <- ifelse(df$Field == 1, 1, 0)
+df$Assist <- ifelse(df$Rank == 0, 1, 0)
+df$Assoc <- ifelse(df$Rank == 1, 1, 0)
+df$Rank <- NULL
+df$Deg <- NULL 
+df$Field <- NULL
+df$nfive <- ifelse(df$Year == 95, 1, 0)
+dfnfive <- df[df$nfive == 1, ]
+dfnfive$nfive <- NULL
+
+
+cor.test(Salary, Startyr)
+
+
+
+attach(dfnfive)
+
+plot(dfnfive)
+model <- lm(Salary ~ Yrdeg); anova(model)
+summary(model)
+
+model2 <- lm(Salary ~ Yrdeg + Assoc); anova(model2)
+summary(model2)
+
+model3 <- lm(Salary ~Yrdeg + ProfField + Assoc); anova(model3)
+summary(model3)
+
+model4 <- lm(Salary ~Yrdeg + ProfField + Assoc + Assist); anova(model4)
+summary(model4)
+
+model5 <- lm(Salary ~Yrdeg + ProfField + Assoc + Assist + Art); anova(model5)
+summary(model5)
+
+model6 <- lm(Salary ~Yrdeg + ProfField + Assoc + Assist + Admin + Art); anova(model6)
+summary(model6)
+
+model7 <- lm(Salary ~Yrdeg + ProfField + Assoc + Assist + Admin + Art + Prof); anova(model7)
+summary(model7)
+
+model8 <- lm(Salary ~Yrdeg + ProfField + Assoc + Assist + Admin + Art + Sex + Prof + ID); anova(model8)
+summary(model8)
+
+detach(dfnfive)
+```
